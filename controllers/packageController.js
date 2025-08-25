@@ -82,6 +82,16 @@ const getPackageDetailsByTrackingId = async (req, res) => {
   }
 };
 
+const seeAllPackage = async (req, res) =>{
+    try {
+        const allPackage = await packageModel.find()
+        res.status(200).json({message:"successful", allPackage})
+        
+    } catch (error) {
+       res.status(500).json({ message: error.message }); 
+    }
+}
+
 
 
 
@@ -90,5 +100,6 @@ const getPackageDetailsByTrackingId = async (req, res) => {
 module.exports={
     createPackage,
     addNewPackageDetails,
-    getPackageDetailsByTrackingId
+    getPackageDetailsByTrackingId,
+    seeAllPackage
 }
