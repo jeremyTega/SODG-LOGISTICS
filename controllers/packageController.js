@@ -103,6 +103,36 @@ const seeAllPackage = async (req, res) =>{
 }
 
 
+const deletePackage = async (req, res) => {
+  try {
+    const { trackingId } = req.body;
+
+    if (!trackingId) {
+      return res.status(400).json({ message: "Tracking ID is required" });
+    }
+
+    const upperTrackingId = trackingId.toUpperCase();
+
+    // Delete from main package model
+    const deletedPackage = await packageModel.findOneAndDelete({ trackingId: upperTrackingId });
+
+    // Delete related package details
+    const deletedDetails = await packageDetails.deleteMany({ trackingId: upperTrackingId });
+
+    if (!deletedPackage) {
+      return res.status(404).json({ message: "Package not found" });
+    }
+
+    res.status(200).json({
+      message: "Package and related details deleted successfully",
+      deletedPackage,
+      deletedDetailsCount: deletedDetails.deletedCount
+    });
+
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
 
 
 
@@ -111,5 +141,6 @@ module.exports={
     createPackage,
     addNewPackageDetails,
     getPackageDetailsByTrackingId,
-    seeAllPackage
+    seeAllPackage,
+    deletePackage
 }
