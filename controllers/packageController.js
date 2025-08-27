@@ -3,14 +3,24 @@ const packageDetails = require('../models/packageDetails')
 
 
 function generateTrackingNumber() {
-    const prefix = Array.from({ length: 2 }, () =>
-        String.fromCharCode(65 + Math.floor(Math.random() * 26))
+    // Generate a 16-digit random number (left part)
+    const leftPart = Array.from({ length: 16 }, () =>
+        Math.floor(Math.random() * 10) // random digit 0–9
     ).join('');
-    const number = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
-    const suffix = String.fromCharCode(65 + Math.floor(Math.random() * 26));
 
-    return prefix + number + suffix;
+    // Generate the right part: 2 letters + 4 alphanumeric characters
+    const letters = Array.from({ length: 2 }, () =>
+        String.fromCharCode(65 + Math.floor(Math.random() * 26)) // A–Z
+    ).join('');
+
+    const alphanumeric = Array.from({ length: 4 }, () => {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        return chars.charAt(Math.floor(Math.random() * chars.length));
+    }).join('');
+
+    return `${leftPart}-${letters}${alphanumeric}`;
 }
+
 
 
 
