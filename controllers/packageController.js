@@ -22,8 +22,6 @@ function generateTrackingNumber() {
 }
 
 
-
-
 const createPackage = async (req, res) => {
     try {
         const {name } = req.body;
@@ -105,7 +103,7 @@ const seeAllPackage = async (req, res) =>{
 
 const deletePackage = async (req, res) => {
   try {
-    const { trackingId } = req.body;
+    const { x } = req.body;
 
     if (!trackingId) {
       return res.status(400).json({ message: "Tracking ID is required" });
