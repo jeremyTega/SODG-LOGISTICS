@@ -14,7 +14,7 @@ const allowedOrigins = [
 
 app.use(express.json());
 
-// ✅ CORS middleware
+
 app.use(
   cors({
     origin: function (origin, callback) {
@@ -30,6 +30,10 @@ app.use(packageRouter)
 // app.use(cors({origin:"*"}));
 
 
+
 app.listen(PORT, ()=>{
     console.log(`app is listening to ${PORT}`)
 })
+
+
+

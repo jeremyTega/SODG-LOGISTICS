@@ -99,11 +99,11 @@ const seeAllPackage = async (req, res) =>{
        res.status(500).json({ message: error.message }); 
     }
 }
-
+//https://sodg-logistics.onrender.com/deletePackage
 
 const deletePackage = async (req, res) => {
   try {
-    const { x } = req.body;
+    const { trackingId } = req.body;
 
     if (!trackingId) {
       return res.status(400).json({ message: "Tracking ID is required" });
@@ -111,10 +111,10 @@ const deletePackage = async (req, res) => {
 
     const upperTrackingId = trackingId.toUpperCase();
 
-    // Delete from main package model
+    
     const deletedPackage = await packageModel.findOneAndDelete({ trackingId: upperTrackingId });
 
-    // Delete related package details
+    
     const deletedDetails = await packageDetails.deleteMany({ trackingId: upperTrackingId });
 
     if (!deletedPackage) {
