@@ -2,6 +2,7 @@ const packageModel = require('../models/pakageModel')
 const packageDetails = require('../models/packageDetails')
 
 
+
 function generateTrackingNumber() {
     // Generate a 16-digit random number (left part)
     const leftPart = Array.from({ length: 16 }, () =>
@@ -20,6 +21,7 @@ function generateTrackingNumber() {
 
     return `${leftPart}-${letters}${alphanumeric}`;
 }
+
 
 
 const createPackage = async (req, res) => {
@@ -99,8 +101,6 @@ const seeAllPackage = async (req, res) =>{
        res.status(500).json({ message: error.message }); 
     }
 }
-//https://sodg-logistics.onrender.com/deletePackage
-
 const deletePackage = async (req, res) => {
   try {
     const { trackingId } = req.body;
