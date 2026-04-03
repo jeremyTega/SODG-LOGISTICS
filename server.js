@@ -13,7 +13,6 @@ const allowedOrigins = [
 ];
 
 
-
 app.use(express.json());
 
 app.use(

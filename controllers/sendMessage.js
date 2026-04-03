@@ -1,3 +1,4 @@
+require("dotenv").config();
 // POST /api/contact
 const sendContactEmail = async (req, res) => {
   const { fullName, email, phone, company, inquiryType, subject, message } = req.body;
@@ -16,7 +17,7 @@ const sendContactEmail = async (req, res) => {
       },
       body: JSON.stringify({
         sender: { name: 'SODG Logistics', email: 'noreply@firstinternationalfinancialservices.org' },
-        to: [{ email: 'oghenedemartin@gmail.com' }],
+        to: [{ email: 'sodglogistics@gmail.com' }],
         replyTo: { email, name: fullName },
         subject: `[SODG Contact] ${inquiryType}: ${subject}`,
         htmlContent: `
